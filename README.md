@@ -21,7 +21,7 @@ It also includes a **model demotion alarm**: if the session stops running the ex
 Copy `statusline.sh` somewhere (e.g. `~/.claude/statusline.sh`), make it executable, and point Claude Code at it in `~/.claude/settings.json`:
 
 ```bash
-curl -o ~/.claude/statusline.sh https://raw.githubusercontent.com/danielweinmann/claude-code-statusline/main/statusline.sh
+curl -o ~/.claude/statusline.sh https://raw.githubusercontent.com/seasonedcc/claude-code-statusline/main/statusline.sh
 chmod +x ~/.claude/statusline.sh
 ```
 
@@ -47,6 +47,16 @@ if [ "$MODEL_OK" -eq 0 ] || { [ -n "$EFFORT" ] && [ "$EFFORT" != "high" ]; }; th
 ```
 
 Change the `*[Ff]able*` pattern to match your expected model (e.g. `*[Oo]pus*`) and `"high"` to your expected effort level. Don't want the alarm at all? Delete the whole block.
+
+## Compatibility
+
+Works out of the box on any modern terminal on macOS or Linux. The details:
+
+- **Terminal**: only widely-supported ANSI codes are used (standard colors, dim, bold, red background, bright white). A few terminals ignore the `dim` attribute — cosmetic only. The bar glyphs (`▓░`) and the 🚨 emoji need a UTF-8 locale and a font that includes them (true of default macOS/Linux setups). Some terminals treat the emoji as single-width, which can slightly misalign the line.
+- **`jq` is required.** If the status line shows nothing, check that `jq` is installed and on Claude Code's `PATH`.
+- **`bash` is required.** Included on macOS and Linux. On native Windows you need Git Bash or WSL so `bash` is available.
+- **Starship is optional.** Without it you simply don't get the prompt line — no errors.
+- **The demotion alarm assumes Fable at high effort.** If you run a different model or effort, the alarm stays on permanently until you adjust the block above.
 
 ## License
 
